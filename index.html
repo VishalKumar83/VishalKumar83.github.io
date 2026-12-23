@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Kumar · AI Product Portfolio</title>
+<meta name="description" content="Vishal Kumar, final-year at IIT Kanpur. AI product case studies: multi-agent systems, RAG assistants and data products, with the metrics behind each.">
+<meta property="og:title" content="Vishal Kumar · AI Product Portfolio">
+<meta property="og:description" content="AI product case studies with problem, decisions and measured results.">
+<link rel="icon" href="photo.png">
+<style>
+:root{--ink:#14213d;--body:#3d4a5c;--mute:#6b7789;--line:#e3e8ef;--bg:#f7f9fc;--card:#fff;--acc:#1d4f8a;--acc2:#e8f0fb;--ok:#0f7b5f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--body);background:var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+nav b{color:var(--ink);font-size:17px}
+nav .links a{margin-left:22px;color:var(--body);font-size:15px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px}
+.btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:#163f70;text-decoration:none}
+.btn.s{border:1.5px solid var(--acc);color:var(--acc);background:#fff}.btn.s:hover{background:var(--acc2);text-decoration:none}
+header{background:linear-gradient(120deg,#0b1d3a,#12325e 55%,#1d4f8a);color:#fff;padding:64px 0 56px}
+header .wrap{display:flex;gap:40px;align-items:center}
+header img{width:150px;height:150px;border-radius:50%;border:4px solid rgba(255,255,255,.25);flex:none}
+header h1{margin:0 0 6px;font-size:40px;line-height:1.15;color:#fff}
+header .role{font-size:19px;color:#cfe0ff;margin:0 0 14px}
+header p{margin:0 0 22px;max-width:620px;color:#e4ecfa}
+header .btn.s{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+header .btn.s:hover{background:rgba(255,255,255,.1)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-30px;position:relative}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 4px 14px rgba(20,33,61,.06)}
+.stat b{display:block;font-size:26px;color:var(--ink);line-height:1.2}
+.stat span{font-size:13.5px;color:var(--mute)}
+section{padding:56px 0 8px}
+h2{font-size:28px;color:var(--ink);margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 26px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:22px}
+.case .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.case h3{margin:0;font-size:22px;color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.3px;color:var(--acc);background:var(--acc2);padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.case .sum{margin:8px 0 18px;font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+.grid ul{margin:0;padding-left:18px}.grid li{margin-bottom:5px;font-size:15px}
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.metrics span{background:#eefaf5;color:var(--ok);font-weight:600;font-size:14px;padding:5px 12px;border-radius:6px}
+.lnk{display:flex;gap:10px;flex-wrap:wrap}
+.lnk a{font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.small{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.small .case{margin:0}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.how b{color:var(--ink);display:block;margin-bottom:4px}
+.how p{margin:0;font-size:14.5px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.skills b{color:var(--ink)}
+.skills p{margin:6px 0 0;font-size:14.5px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+footer{margin-top:56px;background:#0b1d3a;color:#cfe0ff;padding:44px 0}
+footer h2{color:#fff}footer a{color:#9cc3ff}
+footer .ctas{margin-top:16px}
+@media(max-width:820px){header .wrap{flex-direction:column;text-align:center}.ctas{justify-content:center}.stats,.how{grid-template-columns:repeat(2,1fr)}.grid,.small,.skills{grid-template-columns:1fr}nav .links{display:none}header h1{font-size:32px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Vishal Kumar</b><div class="links"><a href="#work">Case studies</a><a href="#how">How I work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header><div class="wrap">
+<img src="photo.png" alt="Vishal Kumar">
+<div>
+<h1>Vishal Kumar</h1>
+<p class="role">AI Product &amp; Engineering · IIT Kanpur '27</p>
+<p>I build AI products and measure whether they actually work. I take a messy problem, scope the smallest version worth shipping, build it, and judge it against a clear metric, not a demo.</p>
+<div class="ctas"><a class="btn p" href="Vishal_Kumar_Resume.pdf" target="_blank">Download resume</a><a class="btn s" href="#work">See case studies</a><a class="btn s" href="https://www.linkedin.com/in/vishal-kumar-082223281/" target="_blank">LinkedIn</a></div>
+</div></div></header>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b>~82%</b><span>answer relevance, AI shopping assistant at Brandlime</span></div>
+<div class="stat"><b>16 / 20</b><span>blind wins for my 4-agent crew vs a single prompt</span></div>
+<div class="stat"><b>+15%</b><span>ROAS for B2B SaaS clients at The Distribution Lab</span></div>
+<div class="stat"><b>$1.3M</b><span>pilot decision backed by my geothermal study</span></div>
+</div></div>
+
+<section id="work"><div class="wrap">
+<h2>Case studies</h2>
+<p class="lede">Each one: the problem, what I decided and why, and the number that says whether it worked.</p>
+
+<div class="case">
+<div class="top"><div><span class="tag">INTERNSHIP · BRANDLIME · AI ENGINEER INTERN</span><h3>AI shopping assistant for an e-commerce brand</h3></div></div>
+<p class="sum">Shoppers couldn't find the right product and support was answering the same questions. I scoped and helped build an assistant that answers from the store's own catalogue.</p>
+<div class="grid">
+<div><h4>Problem</h4><ul><li>Poor product discovery and repeat support questions</li><li>Need for an MVP the team could ship and measure</li></ul></div>
+<div><h4>What I did</h4><ul><li>Turned business needs into MVP scope, user flows and success metrics</li><li>Built a 50-query evaluation set (Precision@5, Recall@5, latency)</li><li>Used it to decide the chatbot goes first</li></ul></div>
+<div><h4>Product decisions</h4><ul><li>Defined "good" before building, so quality was a number</li><li>Retrieval tuned for relevance, kept within a ~2 s response budget</li></ul></div>
+</div>
+<div class="metrics"><span>~82% relevance</span><span>~2 s responses</span><span>Recall@5 +7 points</span><span>44 products covered</span></div>
+</div>
+
+<div class="case">
+<div class="top"><div><span class="tag">PROJECT · MULTI-AGENT AI</span><h3>E-Commerce AI Agents: a growth team in software</h3></div>
+<div class="lnk"><a href="https://ecommerce-ai-agents.streamlit.app" target="_blank">Live demo ↗</a><a href="https://github.com/VishalKumar83/ecommerce-ai-agents" target="_blank">GitHub ↗</a></div></div>
+<p class="sum">Four AI agents (reviews analyst, pricing analyst, SEO writer and growth marketer) turn 5,500+ real Flipkart reviews and competitor prices into pricing, SEO and campaign plans.</p>
+<div class="grid">
+<div><h4>Question</h4><ul><li>Is a team of agents actually better than one good prompt, and is it worth the cost?</li></ul></div>
+<div><h4>How I tested it</h4><ul><li>5 real products × 4 deliverables</li><li>Blind LLM judge, run in both orders</li><li>Automatic checks for wrong prices and made-up quotes</li></ul></div>
+<div><h4>Trade-off found</h4><ul><li>Better quality and no price errors</li><li>But ~11× the tokens and ~4× the time, so worth it for high-value pages, not everything</li></ul></div>
+</div>
+<div class="metrics"><span>16 of 20 wins, 4 ties</span><span>Judge score 8.4 vs 7.4</span><span>100% vs 68% price accuracy</span></div>
+</div>
+
+<div class="case">
+<div class="top"><div><span class="tag">PROJECT · CONVERSATIONAL COMMERCE · MCP</span><h3>Twiggy Genie: order food by describing what you want</h3></div>
+<div class="lnk"><a href="https://twiggy-genie-gold.vercel.app" target="_blank">Live app ↗</a><a href="https://github.com/VishalKumar83/twiggy-genie" target="_blank">GitHub ↗</a></div></div>
+<p class="sum">"Something spicy under ₹300 in 30 minutes, no peanuts." A food-ordering service usable through its own web agent or any AI assistant that speaks MCP.</p>
+<div class="grid">
+<div><h4>Problem</h4><ul><li>Letting an AI agent place real orders is risky: wrong diet, allergens, accidental purchases</li></ul></div>
+<div><h4>What I built</h4><ul><li>8-tool MCP server: search, cart, preview and place order</li><li>Web agent with streaming and a visible tool trace</li></ul></div>
+<div><h4>Product decisions</h4><ul><li>Safety rules enforced in code, not left to the model</li><li>No order without a confirmation; a second one above ₹2,000</li><li>Clear refusal codes such as ALLERGEN_BLOCKED</li></ul></div>
+</div>
+<div class="metrics"><span>Diet &amp; allergy checks on every dish</span><span>Automated tests + evals</span></div>
+</div>
+
+<div class="small">
+<div class="case">
+<span class="tag">PROJECT · AI FOR INVESTING</span><h3>Autonomous AI Due Diligence</h3>
+<p class="sum">7 AI agents review a startup pitch end to end and give an investment view.</p>
+<ul><li>Schema-checked hand-offs between agents</li><li>Bull / Base / Bear scenario model with sensitivity testing</li><li>Trust layer: every claim carries confidence and quoted evidence, and an analyst can override</li><li>Evaluated on 20 test pitches</li></ul>
+<div class="lnk"><a href="https://github.com/VishalKumar83/autonomous-vc-firm" target="_blank">GitHub ↗</a></div>
+</div>
+<div class="case">
+<span class="tag">PROJECT · CLIMATE · ML + RAG</span><h3>SolarSaathi: rooftop solar advisor</h3>
+<p class="sum">Enter your city and electricity bill; get system size, PM Surya Ghar subsidy, savings, payback and a plain "worth it or not".</p>
+<ul><li>ML yield model on Indian plant data + 3 years of NASA weather (R² 0.991 on held-out days)</li><li>25-year cash flow and subsidy rules</li><li>Assistant that answers scheme questions from official documents, with citations</li></ul>
+<div class="lnk"><a href="https://github.com/VishalKumar83/SolarSaathi" target="_blank">GitHub ↗</a></div>
+</div>
+</div>
+
+<div class="small" style="margin-top:22px">
+<div class="case">
+<span class="tag">INTERNSHIP · THE DISTRIBUTION LAB · BUSINESS ANALYST</span><h3>Funnel analytics for B2B SaaS clients</h3>
+<ul><li>ETL pipeline unifying 50K+ daily records from Meta, Google and LinkedIn, cutting data prep time by 45%</li><li>SQL cohort and funnel analysis on 240K+ impressions</li><li>A/B tests with two-sample z-tests</li></ul>
+<div class="metrics"><span>ROAS +15%</span><span>CTR 2.3% → 3.1% at 95% confidence</span><span>Booking efficiency +12%</span></div>
+</div>
+<div class="case">
+<span class="tag">INTERNSHIP · ANTELOPUS SELAN ENERGY · CONSULTANT</span><h3>Geothermal feasibility study</h3>
+<ul><li>Built a validated database from 73 wells and 985,865+ well-log samples</li><li>Evaluated 41,280 scenarios with Monte Carlo; ranked 40 shut-in wells with Random Forest</li><li>Presented to ONGC, GSI and MNRE at India Habitat Centre</li></ul>
+<div class="metrics"><span>$1.3M pilot decision</span><span>~$30M potential development</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How I work</h2>
+<p class="lede">The same loop in every project above.</p>
+<div class="how">
+<div><b>1. Define "good"</b><p>Pick the metric and build the test set before the product.</p></div>
+<div><b>2. Scope the MVP</b><p>Smallest version that answers the real question.</p></div>
+<div><b>3. Build &amp; guard</b><p>Ship it, with the risky rules enforced in code.</p></div>
+<div><b>4. Measure honestly</b><p>Compare against a baseline and report the cost too.</p></div>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="lede">&nbsp;</p>
+<div class="skills">
+<div><b>Product</b><p>Discovery, requirements, MVP scoping, user stories, KPIs, prioritisation, A/B testing</p></div>
+<div><b>AI</b><p>LLMs, AI agents (CrewAI, LangChain), RAG, MCP, prompt design, LLM evaluation</p></div>
+<div><b>Data &amp; build</b><p>Python, SQL, PostgreSQL, Pandas, scikit-learn, Power BI, FastAPI, Streamlit</p></div>
+</div>
+<div class="lead" style="margin-top:22px"><span class="tag">LEADERSHIP</span><br><b style="color:var(--ink)">Leader, NOOR (Fashion &amp; Lifestyle Society), IIT Kanpur</b>: led a 40+ member team with a ₹2.5L+ budget, ran 15+ events, grew social reach 7.8× and won IIT Kanpur's first-ever Inter-IIT Gold in fashion.</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p>Open to AI product and engineering roles. Available remotely from January and in Bengaluru from May.</p>
+<p><a href="mailto:kumarv23@iitk.ac.in">kumarv23@iitk.ac.in</a> · <a href="https://www.linkedin.com/in/vishal-kumar-082223281/" target="_blank">LinkedIn</a> · <a href="https://github.com/VishalKumar83" target="_blank">GitHub</a></p>
+<div class="ctas"><a class="btn p" href="Vishal_Kumar_Resume.pdf" target="_blank">Download resume</a></div>
+</div></footer>
+</body>
+</html>
